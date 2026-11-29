@@ -64,7 +64,7 @@ export default function VisionAuditor() {
     formData.append('prompt', prompt);
 
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/vision/audit', {
+      const res = await fetch('/api/vision/audit', {
         method: 'POST',
         body: formData
       });

@@ -21,7 +21,7 @@ export default function App() {
   const fetchAQIData = async (city) => {
     setLoadingAQI(true);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/aqi/live?city=${encodeURIComponent(city)}`);
+      const res = await fetch(`/api/aqi/live?city=${encodeURIComponent(city)}`);
       const data = await res.json();
       setAqiData(data);
     } catch (err) {

@@ -17,7 +17,7 @@ export default function ImpactCalculatorView({ aqiData }) {
 
   const fetchCommuteImpact = async () => {
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/impact/commute', {
+      const res = await fetch('/api/impact/commute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -35,7 +35,7 @@ export default function ImpactCalculatorView({ aqiData }) {
 
   const fetchInhalationImpact = async () => {
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/impact/inhalation', {
+      const res = await fetch('/api/impact/inhalation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

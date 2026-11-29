@@ -9,7 +9,7 @@ export default function RoutinePlanner({ selectedCity, aqiData }) {
   const fetchRoutine = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/routine/structured?city=${selectedCity}`, {
+      const res = await fetch(`/api/routine/structured?city=${selectedCity}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ focus_group: targetCategory })
