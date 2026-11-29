@@ -1,0 +1,7 @@
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene1.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene2.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene3.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene4.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene5.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene6.mp4'
+file 'D:/New Updates/Hack2Skill/Uraban Air Quality Assistant/video_parts/scene7.mp4'

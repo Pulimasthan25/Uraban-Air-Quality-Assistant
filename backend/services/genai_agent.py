@@ -37,13 +37,17 @@ class IAQPrescription(BaseModel):
 # Tool definitions callable by Gemini
 def get_live_air_quality(city: str = "Delhi") -> str:
     """Fetch live AQI, PM2.5, PM10, thermal inversion risk, and 24-hour diurnal profile for a city."""
-    # Synchronous wrapper for tool definition
-    loop = asyncio.get_event_loop()
-    if loop.is_running():
-        # run in executor or call fallback sync
+    try:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop and loop.is_running():
+            data = AQIService._mock_fallback(city)
+        else:
+            data = asyncio.run(AQIService.get_air_quality(city))
+    except Exception:
         data = AQIService._mock_fallback(city)
-    else:
-        data = loop.run_until_complete(AQIService.get_air_quality(city))
     return json.dumps(data)
 
 def calculate_health_and_emission_impact(action_type: str, value: float, secondary_value: float = 0.0) -> str:

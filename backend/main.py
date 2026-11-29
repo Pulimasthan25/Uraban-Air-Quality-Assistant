@@ -1,8 +1,10 @@
 import os
 import json
+import time
 from typing import Dict, Any, List, Optional
-from fastapi import FastAPI, UploadFile, File, Form, Query, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, Query, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
 from pydantic import BaseModel
 
@@ -11,11 +13,18 @@ from backend.services.aqi_service import AQIService
 from backend.services.impact_calculator import ImpactCalculator
 from backend.services.genai_agent import GenAIAssistant, DailyRoutinePlan
 
+# In-memory TTL cache for high performance and low latency
+_AQI_CACHE: Dict[str, Dict[str, Any]] = {}
+CACHE_TTL_SECONDS = 60
+
 app = FastAPI(
     title="AeroShield AI API",
     description="GenAI-powered Urban Smog & Community Air Quality Navigator API",
     version="1.0.0"
 )
+
+# Enable GZip compression for responses > 500 bytes for maximum network efficiency
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 # CORS configuration for frontend
 app.add_middleware(
@@ -63,8 +72,19 @@ def get_cities():
     return {"cities": list(MONITORED_CITIES.keys())}
 
 @app.get("/api/aqi/live")
-async def get_live_aqi(city: str = Query("Delhi")):
+async def get_live_aqi(response: Response, city: str = Query("Delhi")):
+    """Fetch real-time AQI with TTL caching and HTTP cache headers for maximum efficiency."""
+    now = time.time()
+    cache_entry = _AQI_CACHE.get(city)
+    if cache_entry and (now - cache_entry["timestamp"] < CACHE_TTL_SECONDS):
+        response.headers["X-Cache"] = "HIT"
+        response.headers["Cache-Control"] = "public, max-age=60"
+        return cache_entry["data"]
+
     data = await AQIService.get_air_quality(city)
+    _AQI_CACHE[city] = {"timestamp": now, "data": data}
+    response.headers["X-Cache"] = "MISS"
+    response.headers["Cache-Control"] = "public, max-age=60"
     return data
 
 @app.post("/api/chat")
