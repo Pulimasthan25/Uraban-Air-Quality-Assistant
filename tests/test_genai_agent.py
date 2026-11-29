@@ -73,3 +73,17 @@ class TestGenAIAgent:
         res = await agent.audit_room_or_filter_image(dummy_image, prompt="Inspect window seals")
         assert res["success"] is True
         assert "analysis" in res
+
+    @pytest.mark.asyncio
+    async def test_stream_chat_streaming_generator(self):
+        agent = GenAIAssistant()
+        chunks = []
+        async for chunk in agent.stream_chat(
+            messages=[{"role": "user", "content": "What is the safest commute option in Delhi?"}],
+            city="Delhi",
+            user_profile={"family_size": 3, "vulnerabilities": ["Asthma"]}
+        ):
+            chunks.append(chunk)
+        assert len(chunks) >= 3
+        assert any("event: tool_call" in c for c in chunks)
+        assert any("event: message" in c for c in chunks)

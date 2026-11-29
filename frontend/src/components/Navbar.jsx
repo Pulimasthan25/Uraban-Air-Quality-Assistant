@@ -22,7 +22,7 @@ export default function Navbar({ activeTab, setActiveTab, selectedCity, setSelec
   ];
 
   return (
-    <header style={{
+    <header role="banner" style={{
       borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
       background: 'rgba(9, 13, 22, 0.85)',
       backdropFilter: 'blur(12px)',
@@ -60,7 +60,7 @@ export default function Navbar({ activeTab, setActiveTab, selectedCity, setSelec
         </div>
 
         {/* Navigation Tabs */}
-        <nav style={{ display: 'flex', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+        <nav role="navigation" aria-label="Main Navigation" style={{ display: 'flex', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;

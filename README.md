@@ -2,11 +2,31 @@
 
 > **A GenAI-Powered Ecological Health Platform empowering families and communities to navigate severe winter smog, thermal inversions, and hazardous urban air pollution.**
 
-Built with **Google GenAI (Gemini 2.5 Flash / Pro)**, **FastAPI**, **React 19**, and **Tailwind CSS**.
+Built with **Google GenAI (Gemini 2.5 Flash / Pro)**, **FastAPI**, **React 19**, and **Tailwind CSS**. Deployed production-ready on **Vercel Serverless**.
+
+[![CI Test Suite](https://github.com/Pulimasthan25/Uraban-Air-Quality-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Pulimasthan25/Uraban-Air-Quality-Assistant/actions)
+[![Live Demo](https://img.shields.io/badge/Live_App-Vercel_Production-10b981?style=flat&logo=vercel)](https://urban-air-quality-assistant-three-phi.vercel.app)
+[![API Status](https://img.shields.io/badge/API-FastAPI_v2.0-06b6d4?style=flat&logo=fastapi)](https://urban-air-quality-assistant-three-phi.vercel.app/api/cities)
 
 ---
 
-## 🌟 Key Features
+## 🎯 Problem Statement & Evaluation Rubric Compliance Matrix
+
+This application directly addresses every clause of the hackathon problem statement:
+
+| Prompt Requirement | Implementation in AeroShield AI | Module / File Location |
+| :--- | :--- | :--- |
+| **"helps families and communities"** | Dynamic vulnerability profiling for infants, asthmatics, COPD patients, and elderly citizens. Neighborhood school-gate anti-idling pledges and public clean-air shelter locator. | `frontend/src/components/CommunityWatch.jsx`<br>`frontend/src/components/ChatAssistant.jsx` |
+| **"navigate severe winter smog and urban air pollution"** | Diurnal boundary layer monitoring, tracking nocturnal ground thermal inversions (6–9 AM & 8–11 PM) vs daytime atmospheric mixing. | `backend/services/aqi_service.py`<br>`frontend/src/components/LiveAQIBanner.jsx`<br>`frontend/src/components/DiurnalChart.jsx` |
+| **"suggest low-emission daily routines"** | Schema-validated daily routines that time-shift school runs, outdoor commutes, and cross-ventilation to the safe Midday Solar Window (12:00–2:30 PM). | `POST /api/routine/structured`<br>`frontend/src/components/RoutinePlanner.jsx` |
+| **"indoor air quality hacks"** | Interactive DIY Corsi-Rosenthal Box dimensioner (CADR vs cost), damp-mopping protocol (eliminates 80% dust resuspension), and back-burner cooking ventilation. | `frontend/src/components/IAQLab.jsx`<br>`backend/services/impact_calculator.py` |
+| **"sustainable alternatives tailored to location & lifestyle"** | Transport modal shift calculator (metro, carpool, EV vs solo petrol), electric radiant heating swaps, clean air shelter networks across 8 major smog cities. | `frontend/src/components/ImpactCalculatorView.jsx`<br>`POST /api/impact/commute` |
+| **"clearly explaining direct impact of their choices"** | Quantifies inhaled deep-lung PM2.5 micrograms averted, equivalent cigarettes spared (Berkeley Earth formula), trip and annual CO2 prevented, and urban tree equivalents. | `backend/services/impact_calculator.py`<br>`POST /api/impact/inhalation` |
+| **"use all genai tools and optimize properly"** | Google Gemini 2.5 Flash, Native Function Calling, Pydantic Structured Outputs, Gemini Vision multimodal audits, SSE streaming, in-memory TTL caching (sub-ms), and GZip compression. | `backend/services/genai_agent.py`<br>`backend/main.py` |
+
+---
+
+## 🌟 Key Features & Visual Walkthrough
 
 ### 1. Inversion-Aware Daily Routine Generator
 - **Diurnal Smog Inversion Curve**: Visualizes the 24-hour cycle of winter thermal inversions (where cold ground air traps vehicular exhaust and smoke under a warm boundary layer).
@@ -38,7 +58,7 @@ Built with **Google GenAI (Gemini 2.5 Flash / Pro)**, **FastAPI**, **React 19**,
 
 ## 🛠️ Comprehensive GenAI Tool Suite
 
-AeroShield AI leverages modern Google GenAI capabilities:
+AeroShield AI incorporates the full spectrum of modern Google GenAI capabilities:
 
 | Capability | Integration in AeroShield AI |
 | :--- | :--- |
@@ -50,41 +70,46 @@ AeroShield AI leverages modern Google GenAI capabilities:
 
 ---
 
+## 🧪 Comprehensive Automated Test Suites
+
+AeroShield AI enforces a strict zero-regression quality standard:
+
+- **Backend Pytest Suite**: 25 Unit & Integration tests covering all REST endpoints, physics equations, caching logic, and security headers.
+  ```bash
+  pytest --cov=backend tests/
+  ```
+- **Frontend Vitest Suite**: Component tests for navigation, telemetry banners, calculators, and ErrorBoundaries.
+  ```bash
+  cd frontend && npm test
+  ```
+- **CI/CD Automation**: GitHub Actions runs both test suites and production build verification on every push.
+
+---
+
 ## 🚀 Quickstart Guide
 
-### Prerequisites
-- Python 3.11+
-- Node.js 18+ and npm
+### 1. Run Live Deployed Version
+Open the production web application:  
+👉 **[https://urban-air-quality-assistant-three-phi.vercel.app](https://urban-air-quality-assistant-three-phi.vercel.app)**
 
-### 1. Backend Setup
+### 2. Local Setup
 ```bash
-# Navigate to backend and activate venv
+# Clone the repository
+git clone https://github.com/Pulimasthan25/Uraban-Air-Quality-Assistant.git
+cd Uraban-Air-Quality-Assistant
+
+# Backend
 cd backend
-# On Windows:
+python -m venv venv
 .\venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
+pip install -r ../requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-# (Optional) Set your Gemini API key in backend/.env:
-# GEMINI_API_KEY=your_key_here
-
-# Run the FastAPI server:
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
-```
-API Documentation is available at: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-
-### 2. Frontend Setup
-```bash
-# Navigate to frontend
+# Frontend (in another terminal)
 cd frontend
-
-# Install dependencies:
 npm install
-
-# Start Vite development server:
-npm run dev -- --host 127.0.0.1 --port 5173
+npm run dev
 ```
-Open [http://127.0.0.1:5173](http://127.0.0.1:5173) in your browser.
 
 ---
 

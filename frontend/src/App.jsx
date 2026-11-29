@@ -50,7 +50,7 @@ export default function App() {
       />
 
       {/* Main Body */}
-      <main style={{ flex: 1, maxWidth: '1400px', width: '100%', margin: '0 auto', padding: '24px 24px 48px' }}>
+      <main role="main" aria-label="AeroShield Dashboard" style={{ flex: 1, maxWidth: '1400px', width: '100%', margin: '0 auto', padding: '24px 24px 48px' }}>
         {/* Real-time Inversion Alert Banner */}
         <LiveAQIBanner aqiData={aqiData} />
 
@@ -86,7 +86,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer style={{
+      <footer role="contentinfo" aria-label="Platform Information" style={{
         borderTop: '1px solid rgba(255, 255, 255, 0.08)',
         background: 'rgba(9, 13, 22, 0.95)',
         padding: '24px',
